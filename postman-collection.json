@@ -1,0 +1,358 @@
+{
+	"info": {
+		"_postman_id": "telegram-bot-api",
+		"name": "Telegram Bot API - Laravel",
+		"description": "Complete collection for testing Telegram Bot API endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000/api/telegram",
+			"type": "string"
+		},
+		{
+			"key": "chat_id",
+			"value": "5051610805",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Get Bot Info",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/bot-info",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"bot-info"
+					]
+				},
+				"description": "Get information about the Telegram bot"
+			},
+			"response": []
+		},
+		{
+			"name": "2. Test Connection",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/test-connection",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"test-connection"
+					]
+				},
+				"description": "Test the connection to Telegram API"
+			},
+			"response": []
+		},
+		{
+			"name": "3. Send Simple Alert",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"message\": \"🧪 Test alert from Postman!\",\n    \"alert_type\": \"info\",\n    \"chat_id\": \"{{chat_id}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/send-alert",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"send-alert"
+					]
+				},
+				"description": "Send a simple alert message"
+			},
+			"response": []
+		},
+		{
+			"name": "4. Send Quick Alert with Title",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"Postman Test\",\n    \"message\": \"Testing quick alert functionality from Postman! 🚀\",\n    \"alert_type\": \"success\",\n    \"chat_id\": \"{{chat_id}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/send-quick-alert",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"send-quick-alert"
+					]
+				},
+				"description": "Send a quick alert with title and message"
+			},
+			"response": []
+		},
+		{
+			"name": "5. Send Warning Alert",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"message\": \"⚠️ This is a warning alert from Postman\",\n    \"alert_type\": \"warning\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/send-alert",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"send-alert"
+					]
+				},
+				"description": "Send a warning alert (uses default chat_id from env)"
+			},
+			"response": []
+		},
+		{
+			"name": "6. Send Error Alert",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"message\": \"🚨 Critical error detected in system!\",\n    \"alert_type\": \"error\",\n    \"chat_id\": \"{{chat_id}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/send-alert",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"send-alert"
+					]
+				},
+				"description": "Send an error alert"
+			},
+			"response": []
+		},
+		{
+			"name": "7. Get Alert Statistics",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/statistics",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"statistics"
+					]
+				},
+				"description": "Get statistics about sent alerts"
+			},
+			"response": []
+		},
+		{
+			"name": "8. Get Alert History",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/alerts?page=1&per_page=10",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"alerts"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						},
+						{
+							"key": "per_page",
+							"value": "10"
+						}
+					]
+				},
+				"description": "Get paginated alert history"
+			},
+			"response": []
+		},
+		{
+			"name": "9. Get Filtered Alert History",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{base_url}}/alerts?status=sent&alert_type=error&per_page=5",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"alerts"
+					],
+					"query": [
+						{
+							"key": "status",
+							"value": "sent",
+							"description": "Filter by status: pending, sent, failed"
+						},
+						{
+							"key": "alert_type",
+							"value": "error",
+							"description": "Filter by type: info, warning, error, success"
+						},
+						{
+							"key": "per_page",
+							"value": "5"
+						}
+					]
+				},
+				"description": "Get filtered alert history by status and type"
+			},
+			"response": []
+		},
+		{
+			"name": "10. Unicode/Khmer Test",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"title\": \"សាកល្បង Unicode\",\n    \"message\": \"សួស្តី! ការសាកល្បងនេះធ្វើឡើងដើម្បីពិនិត្យមើលថាតើអត្ថបទជាភាសាខ្មែរអាចផ្ញើបានដែរឬទេ។ 🇰🇭\\n\\n- ✅ អក្សរខ្មែរ\\n- ✅ Unicode\\n- ✅ Emoji 😊\\n- ✅ ជាភាសាអង់គ្លេស: Hello World!\",\n    \"alert_type\": \"info\",\n    \"chat_id\": \"{{chat_id}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/send-quick-alert",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"send-quick-alert"
+					]
+				},
+				"description": "Test Unicode support with Khmer text and emojis"
+			},
+			"response": []
+		}
+	]
+}
